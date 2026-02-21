@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Perempuan Hebatku 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap');
+
+body{
+    margin:0;
+    font-family:'Cormorant Garamond',serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Background Blur */
+.bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-image:url("bg.jpeg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    filter:blur(15px) brightness(0.4);
+    z-index:-2;
+    animation:slowZoom 20s infinite alternate;
+}
+
+@keyframes slowZoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at center,rgba(0,0,0,0.3),rgba(0,0,0,0.85));
+    z-index:-1;
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+    animation:fadeIn 2s;
+}
+
+.popup h2{
+    font-family:'Playfair Display',serif;
+    letter-spacing:2px;
+}
+
+.popup button{
+    padding:12px 25px;
+    border-radius:30px;
+    border:none;
+    background:linear-gradient(45deg,#ffd700,#ff69b4);
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Main */
+.container{
+    padding:60px 20px;
+    text-align:center;
+    animation:fadeIn 3s;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    letter-spacing:2px;
+    background:linear-gradient(45deg,#ffd700,#ffb6c1);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 20px rgba(255,182,193,0.7);
+}
+
+.romantic{
+    font-family:'Great Vibes',cursive;
+    font-size:34px;
+    margin-top:10px;
+    color:#ffb6c1;
+    text-shadow:0 0 25px rgba(255,105,180,0.8);
+}
+
+.photo{
+    width:270px;
+    height:270px;
+    margin:35px auto;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 50px rgba(255,182,193,0.6);
+    animation:zoomIn 2s;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.typing{
+    max-width:650px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.8;
+    min-height:130px;
+}
+
+.btn{
+    padding:14px 28px;
+    border-radius:30px;
+    border:none;
+    background:linear-gradient(45deg,#ffd700,#ff69b4);
+    cursor:pointer;
+    margin-top:30px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+/* Letter Page */
+#letterPage{
+    display:none;
+    padding:60px 20px;
+    animation:fadeIn 2s forwards;
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:18px;
+    animation:floatUp linear infinite;
+    color:#ffb6c1;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Stars */
+.star{
+    position:fixed;
+    top:-10px;
+    font-size:12px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(100vh);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.6);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<audio id="music" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="clickSound">
+    <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="openSound">
+    <source src="open.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <h2>Untuk Kamu 🤍</h2>
+    <button onclick="start()">Buka Sekarang</button>
+</div>
+
+<!-- Main -->
+<div class="container" id="mainPage">
+    <h1>Selamat Sudah Berhimpun 🤍</h1>
+    <div class="romantic">Perempuan Hebat yang Aku Banggakan</div>
+
+    <div class="photo">
+        <img src="foto1.jpeg">
+    </div>
+
+    <div class="typing" id="typingText"></div>
+
+    <button class="btn" onclick="openLetter()">Baca Surat Rahasia 🤍</button>
+</div>
+
+<!-- Letter -->
+<div id="letterPage">
+    <h1>Surat Untuk Kamu</h1>
+
+    <div class="photo">
+        <img src="foto2.jpeg">
+    </div>
+
+    <div class="typing" id="typingText2"></div>
+</div>
+
+<script>
+const text1="Maaf ya aku sempat nggak langsung ngucapin... Tapi rasa bangga aku ke kamu nggak pernah telat sedikit pun. Kamu berjuang, kamu kuat, dan kamu pantas ada di sana. Aku bangga banget sama kamu 🤍";
+
+const text2="Aku mungkin bukan yang paling sempurna. Tapi aku selalu ingin jadi orang yang tepuk tangan paling keras buat kamu. Terima kasih sudah jadi perempuan sekuat dan seindah ini. Aku selalu di sini untuk kamu 🤍✨";
+
+function start(){
+    document.getElementById("clickSound").play();
+    document.getElementById("popup").style.display="none";
+    document.getElementById("music").play();
+    typeWriter(text1,"typingText",35);
+}
+
+function openLetter(){
+    document.getElementById("clickSound").play();
+    setTimeout(()=>{
+        document.getElementById("openSound").play();
+        document.getElementById("mainPage").style.display="none";
+        document.getElementById("letterPage").style.display="block";
+        typeWriter(text2,"typingText2",35);
+    },500);
+}
+
+function typeWriter(text,id,speed){
+    let i=0;
+    function typing(){
+        if(i<text.length){
+            document.getElementById(id).innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        }
+    }
+    typing();
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="🤍";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(4+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},7000);
+}
+setInterval(createHeart,400);
+
+function createStar(){
+    const star=document.createElement("div");
+    star.classList.add("star");
+    star.innerHTML="✦";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(3+Math.random()*4)+"s";
+    document.body.appendChild(star);
+    setTimeout(()=>{star.remove();},7000);
+}
+setInterval(createStar,300);
+</script>
+
+</body>
+</html>
